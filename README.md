@@ -187,6 +187,10 @@ banking-marketing-campaign-analytics/
 
 ## 🌐 Deployment
 
+**Live app:** https://banking-marketing-campaign-analytics-gnzoy2curjddvgbulnfhbq.streamlit.app/
+
+> Temporary demo hosted from a personal Streamlit account. It will move to the CDF workspace once access is set up.
+
 The dashboard is deployed on [Streamlit Community Cloud](https://share.streamlit.io) from the `main` branch.
 
 1. Merge your changes into `main`.
