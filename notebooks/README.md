@@ -2,14 +2,13 @@
 
 ## Overview
 
-These notebooks support the Banking Marketing Campaign Analytics Dashboard by exploring the banking marketing dataset and its customer demographic and behavioral characteristics. The dashboard itself prepares its data with `data_prep.py` (see below).
+These notebooks support the Banking Marketing Campaign Analytics Dashboard by exploring the banking marketing dataset and its customer demographic and behavioral characteristics. The dashboard itself prepares its data with `data_prep.py` (see below). Background and cleaning decisions are in the [data analysis notes](../docs/data-analysis-notes.md).
 
 ## Dataset
 
 **Source:** [Banking Dataset - Marketing Targets (Kaggle)](https://www.kaggle.com/datasets/prakharrathi25/banking-dataset-marketing-targets)
 
-The analysis uses the training and test datasets supplied by the source.
-
+The analysis uses train.csv from the source. The Kaggle file is a copy of the UCI Bank Marketing dataset.
 ## How the dashboard gets its data
 
 These notebooks are for **exploration only**.
@@ -31,14 +30,14 @@ The dashboard keeps `unknown` as its label and leaves `pdays = -1` unchanged, ad
 
 This notebook performs:
 
-* Initial inspection of the training and test datasets.
+* Initial inspection of the training dataset.
 * Review of column names, data types, and sample records.
 * Missing-value and duplicate-record checks.
 * Standardization of categorical variables.
 * Handling of special values, including `pdays = -1`.
 * Creation of analysis-ready fields and cleaned datasets.
 
-**Outputs:** `bank_marketing_train_clean.csv` and `bank_marketing_test_clean.csv`.
+**Outputs:** bank_marketing_train_clean.csv.
 
 ### 2. `02_customer_characteristics_eda.ipynb`
 
@@ -55,7 +54,7 @@ This notebook performs:
 ## How to Run
 
 1. Open the first notebook in Google Colab.
-2. Upload the original `train.csv` and `test.csv` files when prompted.
+2. Upload the original train.csv file when prompted.
 3. Run the inspection and preprocessing code.
 4. Download the generated cleaned training dataset.
 5. Open the second notebook in Google Colab.

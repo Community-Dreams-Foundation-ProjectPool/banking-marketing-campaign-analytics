@@ -217,9 +217,15 @@ try:
     else:
         success_rate = 0.0
 
-    col1.metric("Filtered Customer Count", f"{total_customers:,}")
-    col2.metric("Average Account Balance", f"${avg_balance:,.2f}")
-    col3.metric("Campaign Success / Conversion Rate", f"{success_rate:.2f}%")
+    if total_customers == 0:
+        col1.metric("Filtered Customer Count", "0")
+        col2.metric("Average Account Balance", "—")
+        col3.metric("Campaign Success / Conversion Rate", "—")
+        st.info("No customers match these filters. Try widening the filters.")
+    else:
+        col1.metric("Filtered Customer Count", f"{total_customers:,}")
+        col2.metric("Average Account Balance", f"${avg_balance:,.2f}")
+        col3.metric("Campaign Success / Conversion Rate", f"{success_rate:.2f}%")
 
     st.divider()
 

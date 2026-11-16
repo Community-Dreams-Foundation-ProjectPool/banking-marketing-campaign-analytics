@@ -17,7 +17,7 @@ def monthly_summary(data):
     (for example after a sidebar filter) gets 0 contacts and a blank rate.
     """
     summary = (
-        data.groupby("month")["converted"]
+        data.groupby("month", observed=False)["converted"]
         .agg(Contacts="size", Conversions="sum")
         .reindex(MONTH_ORDER)
     )

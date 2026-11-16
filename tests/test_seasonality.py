@@ -61,3 +61,13 @@ def test_month_with_no_contacts_has_zero_and_blank_rate(raw):
     assert result.loc["jan", "Contacts"] == 0
     assert pd.isna(result.loc["jan", "Conversion Rate (%)"])
     assert result.loc["may", "Contacts"] == len(only_may)
+
+
+def test_monthly_summary_has_no_future_warning(df):
+    import warnings
+
+    data = df.copy()
+    data["converted"] = (data["y"] == "yes").astype(int)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", FutureWarning)
+        monthly_summary(data)

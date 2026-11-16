@@ -4,7 +4,9 @@ Analytics and decision-support dashboard for evaluating banking marketing campai
 
 An interactive analytics dashboard built with **Python, Pandas, Plotly, and Streamlit** that turns the public UCI Bank Marketing dataset into an easy-to-explore tool for understanding campaign performance, customer demographics, and the key drivers of term-deposit conversion.
 
-![Python](https://img.shields.io/badge/Python-3.12%2B-blue?logo=python&logoColor=white)
+**Live app:** https://banking-marketing-campaign-analytics-gnzoy2curjddvgbulnfhbq.streamlit.app/
+
+![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-Visualization-3F4F75?logo=plotly&logoColor=white)
@@ -21,7 +23,9 @@ An interactive analytics dashboard built with **Python, Pandas, Plotly, and Stre
 - [Getting Started](#-getting-started)
 - [Running tests](#-running-tests)
 - [Project Structure](#-project-structure)
+- [Deployment](#-deployment)
 - [Project Standards](#-project-standards)
+- [Dataset](#-dataset)
 - [Contributing](#-contributing)
 - [License](#-license)
 
@@ -33,6 +37,7 @@ This project helps marketing stakeholders answer practical questions about a ban
 
 - Which **contact channels** convert best?
 - Which **customer segments** (job, age group, education) respond most?
+- Which **months** bring the highest conversion?
 - Does a **previous successful campaign** make a client more likely to subscribe again?
 - At what point does **repeated contact** stop paying off?
 
@@ -45,8 +50,8 @@ This project helps marketing stakeholders answer practical questions about a ban
 | **Dataset integration** | Loads the raw UCI Bank Marketing dataset (`data/train.csv`, semicolon-separated) and cleans it in code with `data_prep.py` at load time (cached). No cleaned CSV is stored in the repo. |
 | **5 dynamic filters** | Sidebar filters for **Occupation/Job**, **Age Group** (auto-binned from raw age), **Education Level**, **Contact Method**, and **Previous Outcome**. |
 | **Live KPI cards** | Filtered Customer Count, Average Account Balance ($), and Campaign Conversion Rate (%). |
-| **Interactive visualizations** | Three tabs: demographics and balances, campaign characteristics (EDA), and response rates by customer characteristics. |
-| **Customer segmentation** | A fourth tab combines any two of six characteristics into a response-rate heatmap, with an adjustable minimum segment size and ranked top/bottom 10 segments. |
+| **Interactive visualizations** | Four tabs: demographics, balances and monthly seasonality; campaign characteristics (EDA); response rates by customer characteristics; and customer segments. |
+| **Customer segmentation** | The Customer Segments tab combines any two of six characteristics into a response-rate heatmap, with an adjustable minimum segment size and ranked top/bottom 10 segments. |
 | **Raw data explorer** | Expandable table to inspect the underlying filtered data. |
 
 ---
@@ -100,9 +105,9 @@ Segment Conversion = (Subscribed Clients in Segment / Total Contacts in Segment)
 
 The **📊 Response Rates by Customer** tab shows response rates by age group, occupation, education level and marital status. Each chart marks the overall rate with a dashed line and responds to the sidebar filters.
 
-- **Highest-response groups:** customers aged 65+ (42.10%), students (28.68%) and retirees (22.79%), compared with an overall rate of 11.70%.
+- **Highest-response groups:** customers aged 65+ (42.10%), students (28.68%), under-25s (25.59%) and retirees (22.79%), compared with an overall rate of 11.70%.
 - **Lowest-response groups:** ages 35-49 (9.62%) and blue-collar workers (7.27%).
-- **Caution:** the highest-response age groups have only about 800 customers each, so treat their rates with care.
+- **Caution:** the highest-response age groups (under 25 and 65+) have only about 800 customers each, so treat their rates with care.
 
 ---
 
@@ -173,15 +178,17 @@ banking-marketing-campaign-analytics/
 ├── .github/
 │   └── pull_request_template.md
 ├── data/
-│   ├── train.csv           # UCI Bank Marketing dataset (used by the app)
-│   └── test.csv
+│   └── train.csv           # UCI Bank Marketing dataset (used by the app)
 ├── tests/                  # pytest tests for data prep and dashboard numbers
 ├── docs/
+│   ├── data-analysis-notes.md  # Data cleaning and customer EDA notes
 │   ├── findings-report.md  # Findings and methodology report
 │   ├── task-summaries/     # One summary per completed task
 │   └── screenshots/        # Dashboard screenshots
 └── notebooks/              # Exploratory notebooks (the app uses data_prep.py)
 ```
+
+The notebooks are for exploration only; the app uses data_prep.py. See [notebooks/README.md](notebooks/README.md) and the [data analysis notes](docs/data-analysis-notes.md).
 
 ---
 
@@ -215,7 +222,7 @@ Any later push to `main` redeploys the app automatically. Free apps go to sleep 
 
 ## 📂 Dataset
 
-[UCI Bank Marketing Dataset](https://archive.ics.uci.edu/dataset/222/bank+marketing): data from direct marketing campaigns (phone calls) of a Portuguese banking institution, where the goal is to predict whether a client subscribes to a term deposit.
+[UCI Bank Marketing Dataset](https://archive.ics.uci.edu/dataset/222/bank+marketing): data from direct marketing campaigns (phone calls) of a Portuguese banking institution, where the goal is to predict whether a client subscribes to a term deposit. This dashboard describes past results; it does not make predictions.
 
 ---
 

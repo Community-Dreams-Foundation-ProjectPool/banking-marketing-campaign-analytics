@@ -147,7 +147,7 @@ Each finding gives its number and the dashboard tab where you can see it. Tab na
 
 ## 7. How to use the dashboard
 
-The dashboard opens in a web browser and is run by the project team; setup steps for the team are in the project README.
+The dashboard opens in a web browser. A live copy is at https://banking-marketing-campaign-analytics-gnzoy2curjddvgbulnfhbq.streamlit.app/ (a temporary demo link hosted from a personal Streamlit account; it will change when hosting moves to the CDF workspace). Setup steps for the team are in the project README.
 
 ### The five filters (left sidebar)
 
