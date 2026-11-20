@@ -182,6 +182,7 @@ banking-marketing-campaign-analytics/
 ├── tests/                  # pytest tests for data prep and dashboard numbers
 ├── docs/
 │   ├── data-analysis-notes.md  # Data cleaning and customer EDA notes
+│   ├── handover.md         # Handover guide for the next owner
 │   ├── findings-report.md  # Findings and methodology report
 │   ├── task-summaries/     # One summary per completed task
 │   └── screenshots/        # Dashboard screenshots
