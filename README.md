@@ -4,7 +4,7 @@ Analytics and decision-support dashboard for evaluating banking marketing campai
 
 An interactive analytics dashboard built with **Python, Pandas, Plotly, and Streamlit** that turns the public UCI Bank Marketing dataset into an easy-to-explore tool for understanding campaign performance, customer demographics, and the key drivers of term-deposit conversion.
 
-**Live app:** https://banking-marketing-campaign-analytics-gnzoy2curjddvgbulnfhbq.streamlit.app/
+**Live app:** https://banking-marketing-campaign-analytics-kcrtapmm3jbwgx2ujmxens.streamlit.app/
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
@@ -195,9 +195,7 @@ The notebooks are for exploration only; the app uses data_prep.py. See [notebook
 
 ## 🌐 Deployment
 
-**Live app:** https://banking-marketing-campaign-analytics-gnzoy2curjddvgbulnfhbq.streamlit.app/
-
-> Temporary demo hosted from a personal Streamlit account. It will move to the CDF workspace once access is set up.
+**Live app:** https://banking-marketing-campaign-analytics-kcrtapmm3jbwgx2ujmxens.streamlit.app/
 
 The dashboard is deployed on [Streamlit Community Cloud](https://share.streamlit.io) from the `main` branch.
 
